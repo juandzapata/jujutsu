@@ -11,6 +11,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@600;700;800&display=swap">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="apple-mobile-web-app-title" content="Jujutsu">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -28,7 +33,6 @@
     <div class="login-inner">
       <h1 class="wordmark">Ju<span>jutsu</span></h1>
       <p class="muted">Las cuentas de Juliana y Juan.</p>
-      <p id="demo-pin" class="muted demo-pin" hidden>Claves de prueba: Juan 0584 · Juliana 0944</p>
 
       <form id="pin-form" class="pin-step">
         <label for="pin" class="label">Clave</label>
@@ -46,8 +50,6 @@
       <span class="wordmark small">Ju<span>jutsu</span></span>
       <button id="switch-user" class="chip-btn" type="button" aria-label="Salir"></button>
     </header>
-
-    <p id="demo-banner" class="demo-banner" hidden>Modo de prueba con datos de ejemplo; se guardan solo en este celular. <button id="demo-reset" class="text-btn" type="button">Restablecer</button></p>
 
     <section class="balance" aria-live="polite">
       <p id="balance-sentence" class="balance-sentence">&nbsp;</p>

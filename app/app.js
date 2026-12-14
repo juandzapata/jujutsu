@@ -16,37 +16,19 @@ const LS = {
   del(k) { try { localStorage.removeItem(k); } catch { delete mem[k]; } },
 };
 
-/* ---------- Datos de ejemplo (solo modo de prueba) ---------- */
-function sample() {
-  const d = (ago) => { const x = new Date(); x.setDate(x.getDate() - ago); return x.toLocaleDateString("en-CA"); };
-  const rows = [
-    { tipo: "gasto", de: "juliana", monto: 186000, observacion: "Mercado del mes", fecha: d(9), creado_por: "juliana" },
-    { tipo: "gasto", de: "juan", monto: 1400000, observacion: "Arriendo diciembre", fecha: d(8), creado_por: "juan" },
-    { tipo: "deuda", de: "juan", monto: 35000, observacion: "Me prestó para el taxi", fecha: d(6), creado_por: "juan" },
-    { tipo: "gasto", de: "juliana", monto: 92000, observacion: "Cena aniversario", fecha: d(4), creado_por: "juliana" },
-    { tipo: "pago", de: "juliana", monto: 500000, observacion: "Abono arriendo", fecha: d(3), creado_por: "juliana" },
-    { tipo: "gasto", de: "juan", monto: 48500, observacion: "Domicilio Rappi", fecha: d(1), creado_por: "juan" },
-    { tipo: "gasto", de: "juliana", monto: 23900, observacion: null, fecha: d(0), creado_por: "juliana" },
-  ];
-  return rows.map((r, i) => ({ ...r, para: other(r.de), id: "ejemplo-" + i, creado_en: new Date(Date.now() - (rows.length - i) * 6e4).toISOString() }));
-}
-
 /* ---------- Datos ---------- */
 
 function localStore() {
   const KEY = "jujutsu.movimientos";
-  if (LS.get(KEY) === null) LS.set(KEY, JSON.stringify(sample()));
   const read = () => { try { return JSON.parse(LS.get(KEY) || "[]"); } catch { return []; } };
   const write = (rows) => { LS.set(KEY, JSON.stringify(rows)); listeners.forEach((f) => f()); };
   const listeners = [];
   return {
-    demo: true,
     async list() { return read(); },
     async add(m) { const row = { ...m, id: "m" + Date.now() + Math.random().toString(36).slice(2, 7), creado_en: new Date().toISOString() }; write([...read(), row]); return row; },
     async update(id, m) { write(read().map((r) => (r.id === id ? { ...r, ...m } : r))); },
     async remove(id) { write(read().filter((r) => r.id !== id)); },
     subscribe(f) { listeners.push(f); try { window.addEventListener("storage", (e) => e.key === KEY && f()); } catch {} },
-    reset() { LS.set(KEY, JSON.stringify(sample())); listeners.forEach((f) => f()); },
   };
 }
 
@@ -60,7 +42,6 @@ function amplifyStore() {
     return res.status === 204 ? null : res.json();
   }
   return {
-    demo: false,
     list: () => call(base + "?select=*"),
     async add(m) { return (await call(base, { method: "POST", body: JSON.stringify(m), headers: { Prefer: "return=representation" } }))[0]; },
     update: (id, m) => call(`${base}?id=eq.${encodeURIComponent(id)}`, { method: "PATCH", body: JSON.stringify(m), headers: { Prefer: "return=minimal" } }),
@@ -78,7 +59,6 @@ async function supabaseStore() {
   const T = "movimientos";
   const ok = ({ data, error }) => { if (error) throw error; return data; };
   return {
-    demo: false,
     async list() { return ok(await db.from(T).select("*")); },
     async add(m) { return ok(await db.from(T).insert(m).select().single()); },
     async update(id, m) { ok(await db.from(T).update(m).eq("id", id)); },
@@ -145,7 +125,6 @@ async function showHome() {
   $("#login").hidden = true;
   $("#home").hidden = false;
   $("#switch-user").innerHTML = `<span class="avatar a-${state.me}">J</span>${NAMES[state.me]}<span class="chip-out">Salir</span>`;
-  $("#demo-banner").hidden = !state.store.demo;
   await refresh();
 }
 
@@ -421,5 +400,3 @@ window.addEventListener("resize", () => state.draft && renderDraft());
   else showLogin();
 })();
 
-$("#demo-reset").addEventListener("click", () => state.store.reset?.());
-if (!CFG.AMPLIFY_BACKEND_URL && !CFG.SUPABASE_URL) $("#demo-pin").hidden = false;

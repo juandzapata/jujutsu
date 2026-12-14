@@ -17,4 +17,4 @@ writeFileSync(
   new URL("../app/config.js", import.meta.url),
   `// Generado en el build por scripts/escribir-config.mjs\nwindow.JUJUTSU_CONFIG = ${JSON.stringify(config, null, 2)};\n`
 );
-console.log(config.AMPLIFY_BACKEND_URL ? `Backend: ${config.AMPLIFY_BACKEND_URL}` : "Sin backend: modo de prueba");
+console.log(config.AMPLIFY_BACKEND_URL ? `Backend: ${config.AMPLIFY_BACKEND_URL}` : "Sin backend: datos solo en el navegador");
