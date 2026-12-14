@@ -1,0 +1,13 @@
+{
+  "name": "jujutsu",
+  // Sitio estático sin dependencias: Amplify publica la carpeta app/ tal cual.
+  "deploy": {
+    "install": "echo sin dependencias",
+    "build": "echo sitio estatico",
+    "output_directory": "app"
+  },
+  "env": {
+    "production": {},
+    "preview": {}
+  }
+}
