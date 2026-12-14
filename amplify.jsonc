@@ -1,13 +1,15 @@
 {
   "name": "jujutsu",
-  // Sitio estático sin dependencias: Amplify publica la carpeta app/ tal cual.
+  // Sitio estático sin dependencias. El build solo escribe app/config.js
+  // con la URL y la clave pública del backend.
   "deploy": {
     "install": "echo sin dependencias",
-    "build": "echo sitio estatico",
+    "build": "node scripts/escribir-config.mjs",
     "output_directory": "app"
   },
   "env": {
     "production": {},
     "preview": {}
-  }
+  },
+  "backend": {}
 }

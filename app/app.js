@@ -50,6 +50,28 @@ function localStore() {
   };
 }
 
+function amplifyStore() {
+  // Data API de Amplify (compatible con PostgREST). Sin tiempo real: se consulta cada pocos segundos.
+  const base = CFG.AMPLIFY_BACKEND_URL.replace(/\/+$/, "") + "/rest/movimientos";
+  const headers = { apikey: CFG.AMPLIFY_BACKEND_KEY, "content-type": "application/json" };
+  async function call(url, opts = {}) {
+    const res = await fetch(url, { ...opts, headers: { ...headers, ...opts.headers } });
+    if (!res.ok) throw new Error(`Amplify ${res.status}: ${await res.text()}`);
+    return res.status === 204 ? null : res.json();
+  }
+  return {
+    demo: false,
+    list: () => call(base + "?select=*"),
+    async add(m) { return (await call(base, { method: "POST", body: JSON.stringify(m), headers: { Prefer: "return=representation" } }))[0]; },
+    update: (id, m) => call(`${base}?id=eq.${encodeURIComponent(id)}`, { method: "PATCH", body: JSON.stringify(m), headers: { Prefer: "return=minimal" } }),
+    remove: (id) => call(`${base}?id=eq.${encodeURIComponent(id)}`, { method: "DELETE", headers: { Prefer: "return=minimal" } }),
+    subscribe(f) {
+      setInterval(() => document.visibilityState === "visible" && sheet.hidden && f(), 10000);
+      document.addEventListener("visibilitychange", () => document.visibilityState === "visible" && f());
+    },
+  };
+}
+
 async function supabaseStore() {
   const { createClient } = await import("https://esm.sh/@supabase/supabase-js@2");
   const db = createClient(CFG.SUPABASE_URL, CFG.SUPABASE_ANON_KEY);
@@ -386,9 +408,10 @@ window.addEventListener("resize", () => state.draft && renderDraft());
 
 /* ---------- Arranque ---------- */
 (async function start() {
-  const hasDb = CFG.SUPABASE_URL && CFG.SUPABASE_ANON_KEY;
   try {
-    state.store = hasDb ? await supabaseStore() : localStore();
+    if (CFG.AMPLIFY_BACKEND_URL && CFG.AMPLIFY_BACKEND_KEY) state.store = amplifyStore();
+    else if (CFG.SUPABASE_URL && CFG.SUPABASE_ANON_KEY) state.store = await supabaseStore();
+    else state.store = localStore();
   } catch {
     state.store = localStore();
   }
@@ -399,4 +422,4 @@ window.addEventListener("resize", () => state.draft && renderDraft());
 })();
 
 $("#demo-reset").addEventListener("click", () => state.store.reset?.());
-if (!(CFG.SUPABASE_URL && CFG.SUPABASE_ANON_KEY)) $("#demo-pin").hidden = false;
+if (!CFG.AMPLIFY_BACKEND_URL && !CFG.SUPABASE_URL) $("#demo-pin").hidden = false;
