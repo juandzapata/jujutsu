@@ -8,20 +8,45 @@ const fmt = (n) => "$ " + Math.round(n).toLocaleString("es-CO", { maximumFractio
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const today = () => new Date().toLocaleDateString("en-CA"); // YYYY-MM-DD local
 
+/* ---------- Almacenamiento local seguro ---------- */
+const mem = {};
+const LS = {
+  get(k) { try { return LS.get(k); } catch { return mem[k] ?? null; } },
+  set(k, v) { try { LS.set(k, v); } catch { mem[k] = String(v); } },
+  del(k) { try { LS.del(k); } catch { delete mem[k]; } },
+};
+
+/* ---------- Datos de ejemplo (solo modo de prueba) ---------- */
+function sample() {
+  const d = (ago) => { const x = new Date(); x.setDate(x.getDate() - ago); return x.toLocaleDateString("en-CA"); };
+  const rows = [
+    { tipo: "gasto", de: "juliana", monto: 186000, observacion: "Mercado del mes", fecha: d(9), creado_por: "juliana" },
+    { tipo: "gasto", de: "juan", monto: 1400000, observacion: "Arriendo diciembre", fecha: d(8), creado_por: "juan" },
+    { tipo: "deuda", de: "juan", monto: 35000, observacion: "Me prestó para el taxi", fecha: d(6), creado_por: "juan" },
+    { tipo: "gasto", de: "juliana", monto: 92000, observacion: "Cena aniversario", fecha: d(4), creado_por: "juliana" },
+    { tipo: "pago", de: "juliana", monto: 500000, observacion: "Abono arriendo", fecha: d(3), creado_por: "juliana" },
+    { tipo: "gasto", de: "juan", monto: 48500, observacion: "Domicilio Rappi", fecha: d(1), creado_por: "juan" },
+    { tipo: "gasto", de: "juliana", monto: 23900, observacion: null, fecha: d(0), creado_por: "juliana" },
+  ];
+  return rows.map((r, i) => ({ ...r, para: other(r.de), id: "ejemplo-" + i, creado_en: new Date(Date.now() - (rows.length - i) * 6e4).toISOString() }));
+}
+
 /* ---------- Datos ---------- */
 
 function localStore() {
   const KEY = "jujutsu.movimientos";
-  const read = () => JSON.parse(localStorage.getItem(KEY) || "[]");
-  const write = (rows) => { localStorage.setItem(KEY, JSON.stringify(rows)); listeners.forEach((f) => f()); };
+  if (LS.get(KEY) === null) LS.set(KEY, JSON.stringify(sample()));
+  const read = () => { try { return JSON.parse(LS.get(KEY) || "[]"); } catch { return []; } };
+  const write = (rows) => { LS.set(KEY, JSON.stringify(rows)); listeners.forEach((f) => f()); };
   const listeners = [];
   return {
     demo: true,
     async list() { return read(); },
-    async add(m) { const row = { ...m, id: crypto.randomUUID(), creado_en: new Date().toISOString() }; write([...read(), row]); return row; },
+    async add(m) { const row = { ...m, id: "m" + Date.now() + Math.random().toString(36).slice(2, 7), creado_en: new Date().toISOString() }; write([...read(), row]); return row; },
     async update(id, m) { write(read().map((r) => (r.id === id ? { ...r, ...m } : r))); },
     async remove(id) { write(read().filter((r) => r.id !== id)); },
-    subscribe(f) { listeners.push(f); window.addEventListener("storage", (e) => e.key === KEY && f()); },
+    subscribe(f) { listeners.push(f); try { window.addEventListener("storage", (e) => e.key === KEY && f()); } catch {} },
+    reset() { LS.set(KEY, JSON.stringify(sample())); listeners.forEach((f) => f()); },
   };
 }
 
@@ -53,7 +78,7 @@ function effect(m) {
 const state = {
   store: null,
   rows: [],
-  me: localStorage.getItem("jujutsu.who"),
+  me: LS.get("jujutsu.who"),
   draft: null, // { id?, tipo, de, digits, note, fecha }
 };
 
@@ -61,7 +86,7 @@ const state = {
 function showLogin() {
   $("#home").hidden = true;
   $("#login").hidden = false;
-  const pinOk = localStorage.getItem("jujutsu.pin") === String(CFG.PIN);
+  const pinOk = LS.get("jujutsu.pin") === String(CFG.PIN);
   $("#pin-form").hidden = pinOk;
   $("#who-step").hidden = !pinOk;
   if (!pinOk) setTimeout(() => $("#pin").focus(), 50);
@@ -70,7 +95,7 @@ function showLogin() {
 $("#pin-form").addEventListener("submit", (e) => {
   e.preventDefault();
   if ($("#pin").value === String(CFG.PIN)) {
-    localStorage.setItem("jujutsu.pin", String(CFG.PIN));
+    LS.set("jujutsu.pin", String(CFG.PIN));
     $("#pin-error").hidden = true;
     showLogin();
   } else {
@@ -82,13 +107,13 @@ $("#pin-form").addEventListener("submit", (e) => {
 document.querySelectorAll("[data-who]").forEach((b) =>
   b.addEventListener("click", () => {
     state.me = b.dataset.who;
-    localStorage.setItem("jujutsu.who", state.me);
+    LS.set("jujutsu.who", state.me);
     showHome();
   })
 );
 
 $("#switch-user").addEventListener("click", () => {
-  localStorage.removeItem("jujutsu.who");
+  LS.del("jujutsu.who");
   state.me = null;
   showLogin();
 });
@@ -368,7 +393,10 @@ window.addEventListener("resize", () => state.draft && renderDraft());
     state.store = localStore();
   }
   state.store.subscribe(() => !$("#home").hidden && refresh());
-  const pinOk = localStorage.getItem("jujutsu.pin") === String(CFG.PIN);
+  const pinOk = LS.get("jujutsu.pin") === String(CFG.PIN);
   if (pinOk && state.me) showHome();
   else showLogin();
 })();
+
+$("#demo-reset").addEventListener("click", () => state.store.reset?.());
+if (!(CFG.SUPABASE_URL && CFG.SUPABASE_ANON_KEY)) $("#demo-pin").hidden = false;

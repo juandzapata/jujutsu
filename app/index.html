@@ -7,6 +7,7 @@
   <meta name="theme-color" content="#0E1116" media="(prefers-color-scheme: dark)">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <title>Jujutsu</title>
+  <meta name="claude:search" content="Jujutsu es una app móvil para llevar las cuentas compartidas de una pareja. Se anotan gastos divididos a la mitad, deudas y pagos con un monto grande y un teclado numérico propio, y se ve un saldo neto en lenguaje sencillo. Diseño limpio, fondo claro con acento índigo y modo oscuro; parecida a Splitwise para dos personas.">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -24,6 +25,7 @@
     <div class="login-inner">
       <h1 class="wordmark">Ju<span>jutsu</span></h1>
       <p class="muted">Las cuentas de Juliana y Juan.</p>
+      <p id="demo-pin" class="muted demo-pin" hidden>Clave de prueba: 1234</p>
 
       <form id="pin-form" class="pin-step">
         <label for="pin" class="label">Clave</label>
@@ -47,7 +49,7 @@
       <button id="switch-user" class="chip-btn" type="button"></button>
     </header>
 
-    <p id="demo-banner" class="demo-banner" hidden>Modo de prueba: los datos se guardan solo en este celular.</p>
+    <p id="demo-banner" class="demo-banner" hidden>Modo de prueba con datos de ejemplo; se guardan solo en este celular. <button id="demo-reset" class="text-btn" type="button">Restablecer</button></p>
 
     <section class="balance" aria-live="polite">
       <p id="balance-sentence" class="balance-sentence">&nbsp;</p>
