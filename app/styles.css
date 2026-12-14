@@ -105,7 +105,7 @@ input { font: inherit; color: inherit; }
 /* Entrada */
 .login { display: grid; place-items: center; padding: 24px; }
 .login-inner { width: 100%; max-width: 360px; }
-.login-inner > .muted { margin-bottom: 40px; }
+.login-inner .wordmark { margin-bottom: 40px; }
 .pin-step, .who-step { display: grid; gap: 12px; }
 .pin-input {
   width: 100%; height: 64px; border-radius: 14px; border: 1px solid var(--border); background: var(--surface);

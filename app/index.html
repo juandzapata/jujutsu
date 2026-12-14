@@ -16,7 +16,7 @@
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
   <link rel="manifest" href="manifest.webmanifest">
   <meta name="apple-mobile-web-app-title" content="Jujutsu">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=dev">
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -26,15 +26,13 @@
     <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
     <symbol id="i-swap" viewBox="0 0 24 24"><path d="M7 4L3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7"/></symbol>
     <symbol id="i-note" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></symbol>
-    <symbol id="logo" viewBox="0 16 100 68"><path class="logo-a" d="M67.42 50C67.42 68.62 52.32 83.71 33.71 83.71C15.09 83.71 0 68.62 0 50C0 31.38 15.09 16.29 33.71 16.29C38.15 16.29 42.38 17.15 46.27 18.71Q43.01 20.85 40.07 23.78Q38.18 25.68 36.61 27.71C35.66 27.59 34.69 27.53 33.71 27.53C21.3 27.53 11.24 37.59 11.24 50C11.24 62.41 21.3 72.47 33.71 72.47C46.12 72.47 56.18 62.41 56.18 50C56.18 45.22 54.69 40.8 52.15 37.16Q52.46 36.82 52.79 36.49Q56.73 32.55 61.82 31.39C65.35 36.72 67.42 43.12 67.42 50Z"/><path class="logo-b" d="M100 50C100 68.62 84.91 83.71 66.29 83.71C61.85 83.71 57.62 82.85 53.73 81.29Q56.99 79.15 59.93 76.22Q61.82 74.32 63.39 72.29C64.34 72.41 65.31 72.47 66.29 72.47C78.7 72.47 88.76 62.41 88.76 50C88.76 37.59 78.7 27.53 66.29 27.53C53.88 27.53 43.82 37.59 43.82 50C43.82 54.78 45.31 59.2 47.85 62.84Q47.54 63.18 47.21 63.51Q43.27 67.45 38.18 68.61C34.65 63.28 32.58 56.88 32.58 50C32.58 31.38 47.68 16.29 66.29 16.29C84.91 16.29 100 31.38 100 50Z"/></symbol>
   </svg>
 
   <!-- Entrada -->
   <main id="login" class="screen login" hidden>
     <div class="login-inner">
-      <svg class="logo logo-lg" role="img" aria-label="Jujutsu"><use href="#logo"/></svg>
+      <svg class="logo logo-lg" viewBox="0 16 100 68" width="96" height="66" role="img" aria-label="Jujutsu"><path class="logo-a" fill="#EEF5F1" d="M67.42 50C67.42 68.62 52.32 83.71 33.71 83.71C15.09 83.71 0 68.62 0 50C0 31.38 15.09 16.29 33.71 16.29C38.15 16.29 42.38 17.15 46.27 18.71Q43.01 20.85 40.07 23.78Q38.18 25.68 36.61 27.71C35.66 27.59 34.69 27.53 33.71 27.53C21.3 27.53 11.24 37.59 11.24 50C11.24 62.41 21.3 72.47 33.71 72.47C46.12 72.47 56.18 62.41 56.18 50C56.18 45.22 54.69 40.8 52.15 37.16Q52.46 36.82 52.79 36.49Q56.73 32.55 61.82 31.39C65.35 36.72 67.42 43.12 67.42 50Z"/><path class="logo-b" fill="#3DDC97" d="M100 50C100 68.62 84.91 83.71 66.29 83.71C61.85 83.71 57.62 82.85 53.73 81.29Q56.99 79.15 59.93 76.22Q61.82 74.32 63.39 72.29C64.34 72.41 65.31 72.47 66.29 72.47C78.7 72.47 88.76 62.41 88.76 50C88.76 37.59 78.7 27.53 66.29 27.53C53.88 27.53 43.82 37.59 43.82 50C43.82 54.78 45.31 59.2 47.85 62.84Q47.54 63.18 47.21 63.51Q43.27 67.45 38.18 68.61C34.65 63.28 32.58 56.88 32.58 50C32.58 31.38 47.68 16.29 66.29 16.29C84.91 16.29 100 31.38 100 50Z"/></svg>
       <h1 class="wordmark">Ju<span>jutsu</span></h1>
-      <p class="muted">Las cuentas de Juliana y Juan.</p>
 
       <form id="pin-form" class="pin-step">
         <label for="pin" class="label">Clave</label>
@@ -49,7 +47,7 @@
   <!-- Inicio -->
   <main id="home" class="screen home" hidden>
     <header class="topbar">
-      <span class="brand"><svg class="logo logo-sm" aria-hidden="true"><use href="#logo"/></svg><span class="wordmark small">Ju<span>jutsu</span></span></span>
+      <span class="brand"><svg class="logo logo-sm" viewBox="0 16 100 68" width="36" height="25" aria-hidden="true"><path class="logo-a" fill="#EEF5F1" d="M67.42 50C67.42 68.62 52.32 83.71 33.71 83.71C15.09 83.71 0 68.62 0 50C0 31.38 15.09 16.29 33.71 16.29C38.15 16.29 42.38 17.15 46.27 18.71Q43.01 20.85 40.07 23.78Q38.18 25.68 36.61 27.71C35.66 27.59 34.69 27.53 33.71 27.53C21.3 27.53 11.24 37.59 11.24 50C11.24 62.41 21.3 72.47 33.71 72.47C46.12 72.47 56.18 62.41 56.18 50C56.18 45.22 54.69 40.8 52.15 37.16Q52.46 36.82 52.79 36.49Q56.73 32.55 61.82 31.39C65.35 36.72 67.42 43.12 67.42 50Z"/><path class="logo-b" fill="#3DDC97" d="M100 50C100 68.62 84.91 83.71 66.29 83.71C61.85 83.71 57.62 82.85 53.73 81.29Q56.99 79.15 59.93 76.22Q61.82 74.32 63.39 72.29C64.34 72.41 65.31 72.47 66.29 72.47C78.7 72.47 88.76 62.41 88.76 50C88.76 37.59 78.7 27.53 66.29 27.53C53.88 27.53 43.82 37.59 43.82 50C43.82 54.78 45.31 59.2 47.85 62.84Q47.54 63.18 47.21 63.51Q43.27 67.45 38.18 68.61C34.65 63.28 32.58 56.88 32.58 50C32.58 31.38 47.68 16.29 66.29 16.29C84.91 16.29 100 31.38 100 50Z"/></svg><span class="wordmark small">Ju<span>jutsu</span></span></span>
       <button id="switch-user" class="chip-btn" type="button" aria-label="Salir"></button>
     </header>
 
@@ -115,7 +113,7 @@
     <button id="toast-undo" class="text-btn" type="button">Deshacer</button>
   </div>
 
-  <script src="config.js"></script>
-  <script type="module" src="app.js"></script>
+  <script src="config.js?v=dev"></script>
+  <script type="module" src="app.js?v=dev"></script>
 </body>
 </html>
