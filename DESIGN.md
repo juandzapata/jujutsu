@@ -17,18 +17,18 @@ Una app de cuentas limpia y conocida, sin disfraz: fondo claro, un acento, núme
 
 ## 2. Color — estrategia *Restrained*
 
-Neutros fríos + un acento. Verde y rojo se reservan para el estado del saldo y nunca decoran.
+Neutros con un leve tinte verde + un acento verde esmeralda. Verde y rojo se reservan para el estado del saldo y nunca decoran.
 
 | Token | Claro | Oscuro | Uso |
 |---|---|---|---|
-| `--bg` | `#F7F8FA` | `#0E1116` | Fondo de la app |
-| `--surface` | `#FFFFFF` | `#171B22` | Tarjetas, hojas inferiores |
-| `--border` | `#E4E7EC` | `#262C36` | Divisores, bordes de input |
-| `--text` | `#101828` | `#F2F4F7` | Texto principal, montos |
-| `--text-muted` | `#5D6B82` | `#98A2B3` | Fechas, observaciones, etiquetas |
-| `--accent` | `#4F46E5` | `#818CF8` | Botón "Anotar", foco, selección |
-| `--accent-soft` | `#EEF0FF` | `#1E2140` | Fondo de chips/segmentado activo |
-| `--positive` | `#12B76A` | `#32D583` | "Te deben" / a paz y salvo |
+| `--bg` | `#F6F8F7` | `#0B110F` | Fondo de la app |
+| `--surface` | `#FFFFFF` | `#131B18` | Tarjetas, hojas inferiores |
+| `--border` | `#E1E6E3` | `#23302A` | Divisores, bordes de input |
+| `--text` | `#0F1A16` | `#EEF5F1` | Texto principal, montos |
+| `--text-muted` | `#5A6B64` | `#93A59C` | Fechas, observaciones, etiquetas |
+| `--accent` | `#0A7C55` | `#3DDC97` | Botón "Anotar", foco, selección |
+| `--accent-soft` | `#E2F4EB` | `#123526` | Fondo de chips/segmentado activo |
+| `--positive` | = acento | = acento | "Te deben" / a paz y salvo |
 | `--negative` | `#F04438` | `#F97066` | "Debes" |
 
 Contraste mínimo AA (4.5:1 texto, 3:1 componentes). El modo oscuro sigue al sistema.
@@ -37,7 +37,9 @@ Contraste mínimo AA (4.5:1 texto, 3:1 componentes). El modo oscuro sigue al sis
 
 ## 3. Tipografía
 
-Fuente del sistema (rápida, nativa en cada celular):
+**Display — [Gabarito](https://fonts.google.com/specimen/Gabarito)** (600–800) para el logo, los títulos, el saldo, el monto y el teclado numérico.
+
+**Texto — fuente del sistema** (rápida, nativa en cada celular) para todo lo demás:
 
 ```css
 font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -46,8 +48,9 @@ font-variant-numeric: tabular-nums; /* en todos los montos */
 
 | Rol | Tamaño / alto de línea | Peso |
 |---|---|---|
-| Saldo (display) | 44 / 48 | 700 |
-| Título de pantalla | 22 / 28 | 700 |
+| Monto al anotar (Gabarito) | 88 → 36, se ajusta al ancho | 800 |
+| Saldo (Gabarito) | 52 / 56 | 800 |
+| Título de sección (Gabarito) | 22 / 28 | 700 |
 | Monto en lista | 17 / 22 | 600 |
 | Cuerpo | 16 / 24 | 400 |
 | Secundario (fecha, observación) | 14 / 20 | 400 |

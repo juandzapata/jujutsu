@@ -1,40 +1,41 @@
 :root {
-  --bg: #F7F8FA;
+  --bg: #F6F8F7;
   --surface: #FFFFFF;
-  --surface-2: #EEF0F4;
+  --surface-2: #ECF0EE;
   --seg-active: #FFFFFF;
-  --border: #E4E7EC;
-  --text: #101828;
-  --text-muted: #5D6B82;
-  --accent: #4F46E5;
-  --accent-press: #4338CA;
-  --accent-soft: #EEF0FF;
+  --border: #E1E6E3;
+  --text: #0F1A16;
+  --text-muted: #5A6B64;
+  --accent: #0A7C55;
+  --accent-press: #08654A;
+  --accent-soft: #E2F4EB;
   --on-accent: #FFFFFF;
-  --positive: #067647;
+  --positive: #0A7C55;
   --negative: #D92D20;
   --juliana-bg: #FCE7F3; --juliana-fg: #BE185D;
   --juan-bg: #E0F2FE;    --juan-fg: #0369A1;
   --shadow-1: 0 1px 2px rgb(16 24 40 / .06);
   --shadow-2: 0 8px 24px rgb(16 24 40 / .12);
   --ease: cubic-bezier(.2, .8, .2, 1);
+  --display: "Gabarito", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
   color-scheme: light dark;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #0E1116;
-    --surface: #171B22;
-    --surface-2: #1F242D;
-    --seg-active: #303744;
-    --border: #262C36;
-    --text: #F2F4F7;
-    --text-muted: #98A2B3;
-    --accent: #818CF8;
-    --accent-press: #A5B4FC;
-    --accent-soft: #1E2140;
-    --on-accent: #0E1116;
-    --positive: #32D583;
+    --bg: #0B110F;
+    --surface: #131B18;
+    --surface-2: #1A2420;
+    --seg-active: #26332D;
+    --border: #23302A;
+    --text: #EEF5F1;
+    --text-muted: #93A59C;
+    --accent: #3DDC97;
+    --accent-press: #6BE6B0;
+    --accent-soft: #123526;
+    --on-accent: #06140E;
+    --positive: #3DDC97;
     --negative: #F97066;
     --juliana-bg: #3B1129; --juliana-fg: #F9A8D4;
     --juan-bg: #0B2A3F;    --juan-fg: #7DD3FC;
@@ -68,9 +69,9 @@ input { font: inherit; color: inherit; }
 .screen { max-width: 480px; margin: 0 auto; min-height: 100dvh; }
 
 /* Marca */
-.wordmark { font-size: 40px; line-height: 44px; font-weight: 800; letter-spacing: -0.03em; margin: 0 0 8px; }
+.wordmark { font-family: var(--display); font-size: 44px; line-height: 48px; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 8px; }
 .wordmark span { color: var(--accent); }
-.wordmark.small { font-size: 20px; line-height: 24px; margin: 0; }
+.wordmark.small { font-size: 24px; line-height: 28px; margin: 0; }
 
 /* Botones */
 .btn {
@@ -129,7 +130,7 @@ input { font: inherit; color: inherit; }
 .balance-sentence { margin: 0; font-size: 17px; line-height: 24px; color: var(--text-muted); }
 .balance-sentence strong { color: var(--text); font-weight: 600; }
 .balance-amount {
-  margin: 4px 0 0; font-size: 48px; line-height: 52px; font-weight: 700; letter-spacing: -0.03em;
+  margin: 4px 0 0; font-family: var(--display); font-size: 52px; line-height: 56px; font-weight: 800; letter-spacing: -0.02em;
   font-variant-numeric: tabular-nums;
 }
 .balance-amount.neg { color: var(--negative); }
@@ -138,7 +139,7 @@ input { font: inherit; color: inherit; }
 #settle { margin-top: 16px; }
 
 .history { margin-top: 32px; }
-.section-title { font-size: 20px; line-height: 28px; font-weight: 700; margin: 0 0 8px; }
+.section-title { font-family: var(--display); font-size: 22px; line-height: 28px; font-weight: 700; margin: 0 0 8px; }
 .day { font-size: 13px; line-height: 16px; font-weight: 600; color: var(--text-muted); margin: 20px 0 4px; }
 .row {
   width: 100%; display: flex; align-items: center; gap: 12px; text-align: left;
@@ -176,7 +177,7 @@ input { font: inherit; color: inherit; }
 
 .sheet-head { display: grid; grid-template-columns: 64px 1fr 64px; align-items: center; min-height: 52px; }
 .sheet-head .icon-btn { margin-left: -10px; }
-.sheet-title { margin: 0; text-align: center; font-size: 17px; font-weight: 600; }
+.sheet-title { margin: 0; text-align: center; font-family: var(--display); font-size: 19px; font-weight: 700; }
 #sheet-delete { justify-self: end; margin-right: -8px; }
 
 .segmented {
@@ -194,7 +195,7 @@ input { font: inherit; color: inherit; }
 .amount {
   --size: 88px;
   display: flex; align-items: flex-start; justify-content: center; max-width: 100%;
-  font-size: var(--size); line-height: 1; font-weight: 700; letter-spacing: -0.04em;
+  font-family: var(--display); font-size: var(--size); line-height: 1; font-weight: 800; letter-spacing: -0.02em;
   font-variant-numeric: tabular-nums; white-space: nowrap;
   transition: font-size .18s var(--ease);
 }
@@ -236,7 +237,7 @@ input { font: inherit; color: inherit; }
 .keypad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 10px; }
 .keypad button {
   height: 60px; border: 0; border-radius: 14px; background: transparent;
-  font-size: 28px; font-weight: 500; font-variant-numeric: tabular-nums;
+  font-family: var(--display); font-size: 30px; font-weight: 600; font-variant-numeric: tabular-nums;
   display: grid; place-items: center; transition: background-color .12s;
   touch-action: manipulation; user-select: none;
 }
@@ -254,7 +255,7 @@ input { font: inherit; color: inherit; }
 }
 .toast .icon { color: var(--positive); width: 20px; height: 20px; }
 .toast .text-btn { color: var(--accent-soft); }
-@media (prefers-color-scheme: dark) { .toast .text-btn { color: var(--accent); } .toast .icon { color: #067647; } }
+@media (prefers-color-scheme: dark) { .toast .text-btn { color: var(--accent); } .toast .icon { color: #0A7C55; } }
 
 /* Pantallas bajas: compactar teclado */
 @media (max-height: 700px) {

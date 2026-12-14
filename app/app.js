@@ -245,7 +245,7 @@ function sizeAmount(text) {
   const el = $("#amount");
   const maxSize = window.innerHeight < 700 ? 72 : 88;
   const avail = Math.min(sheet.clientWidth - 56, 424);
-  const units = [...text].reduce((a, c) => a + (c === "." ? 0.3 : 0.6), 0) + 0.55; // + "$"
+  const units = [...text].reduce((a, c) => a + (c === "." ? 0.28 : 0.58), 0) + 0.5; // + "$"
   el.style.setProperty("--size", Math.max(36, Math.min(maxSize, Math.floor(avail / units))) + "px");
 }
 
