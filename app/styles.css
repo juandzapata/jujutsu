@@ -271,3 +271,4 @@ input { font: inherit; color: inherit; }
 .demo-banner { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .demo-banner .text-btn { flex: none; min-height: 32px; padding: 4px 0; }
 .login-inner > .muted.demo-pin { margin: -28px 0 24px; font-size: 14px; }
+.chip-out { color: var(--text-muted); font-size: 13px; padding-left: 8px; margin-left: 2px; border-left: 1px solid var(--border); }

@@ -6,5 +6,6 @@ window.JUJUTSU_CONFIG = {
   AMPLIFY_BACKEND_KEY: "",
   SUPABASE_URL: "",
   SUPABASE_ANON_KEY: "",
-  PIN: "1234", // clave compartida (basada en confianza, vive en el cliente)
+  // Cada clave entra a un perfil (basado en confianza: las claves viven en el cliente).
+  PINS: { juan: "0584", juliana: "0944" },
 };

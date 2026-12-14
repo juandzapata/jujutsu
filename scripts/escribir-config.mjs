@@ -7,7 +7,10 @@ const config = {
   AMPLIFY_BACKEND_KEY: process.env.AMPLIFY_BACKEND_PUBLISHABLE_KEY || "",
   SUPABASE_URL: "",
   SUPABASE_ANON_KEY: "",
-  PIN: process.env.JUJUTSU_PIN || "1234",
+  PINS: {
+    juan: process.env.JUJUTSU_PIN_JUAN || "0584",
+    juliana: process.env.JUJUTSU_PIN_JULIANA || "0944",
+  },
 };
 
 writeFileSync(

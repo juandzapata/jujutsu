@@ -28,7 +28,7 @@
     <div class="login-inner">
       <h1 class="wordmark">Ju<span>jutsu</span></h1>
       <p class="muted">Las cuentas de Juliana y Juan.</p>
-      <p id="demo-pin" class="muted demo-pin" hidden>Clave de prueba: 1234</p>
+      <p id="demo-pin" class="muted demo-pin" hidden>Claves de prueba: Juan 0584 · Juliana 0944</p>
 
       <form id="pin-form" class="pin-step">
         <label for="pin" class="label">Clave</label>
@@ -37,11 +37,6 @@
         <button class="btn btn-primary" type="submit">Entrar</button>
       </form>
 
-      <div id="who-step" class="who-step" hidden>
-        <p class="label">¿Quién eres?</p>
-        <button class="btn btn-person" data-who="juliana"><span class="avatar a-juliana">J</span>Soy Juliana</button>
-        <button class="btn btn-person" data-who="juan"><span class="avatar a-juan">J</span>Soy Juan</button>
-      </div>
     </div>
   </main>
 
@@ -49,7 +44,7 @@
   <main id="home" class="screen home" hidden>
     <header class="topbar">
       <span class="wordmark small">Ju<span>jutsu</span></span>
-      <button id="switch-user" class="chip-btn" type="button"></button>
+      <button id="switch-user" class="chip-btn" type="button" aria-label="Salir"></button>
     </header>
 
     <p id="demo-banner" class="demo-banner" hidden>Modo de prueba con datos de ejemplo; se guardan solo en este celular. <button id="demo-reset" class="text-btn" type="button">Restablecer</button></p>

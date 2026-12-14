@@ -11,9 +11,9 @@ const today = () => new Date().toLocaleDateString("en-CA"); // YYYY-MM-DD local
 /* ---------- Almacenamiento local seguro ---------- */
 const mem = {};
 const LS = {
-  get(k) { try { return LS.get(k); } catch { return mem[k] ?? null; } },
-  set(k, v) { try { LS.set(k, v); } catch { mem[k] = String(v); } },
-  del(k) { try { LS.del(k); } catch { delete mem[k]; } },
+  get(k) { try { return localStorage.getItem(k); } catch { return mem[k] ?? null; } },
+  set(k, v) { try { localStorage.setItem(k, v); } catch { mem[k] = String(v); } },
+  del(k) { try { localStorage.removeItem(k); } catch { delete mem[k]; } },
 };
 
 /* ---------- Datos de ejemplo (solo modo de prueba) ---------- */
@@ -100,42 +100,42 @@ function effect(m) {
 const state = {
   store: null,
   rows: [],
-  me: LS.get("jujutsu.who"),
+  me: null,
   draft: null, // { id?, tipo, de, digits, note, fecha }
 };
 
 /* ---------- Entrada ---------- */
+// Cada clave lleva a un perfil.
+const PINS = CFG.PINS || {};
+const whoForPin = (pin) => Object.keys(PINS).find((p) => pin && String(PINS[p]) === String(pin)) || null;
+
 function showLogin() {
   $("#home").hidden = true;
   $("#login").hidden = false;
-  const pinOk = LS.get("jujutsu.pin") === String(CFG.PIN);
-  $("#pin-form").hidden = pinOk;
-  $("#who-step").hidden = !pinOk;
-  if (!pinOk) setTimeout(() => $("#pin").focus(), 50);
+  $("#pin").value = "";
+  setTimeout(() => $("#pin").focus(), 50);
 }
 
-$("#pin-form").addEventListener("submit", (e) => {
-  e.preventDefault();
-  if ($("#pin").value === String(CFG.PIN)) {
-    LS.set("jujutsu.pin", String(CFG.PIN));
+function tryPin(show) {
+  const pin = $("#pin").value.trim();
+  const who = whoForPin(pin);
+  if (who) {
+    state.me = who;
+    LS.set("jujutsu.pin", pin);
     $("#pin-error").hidden = true;
-    showLogin();
-  } else {
+    showHome();
+  } else if (show) {
     $("#pin-error").hidden = false;
     $("#pin").select();
   }
-});
+}
 
-document.querySelectorAll("[data-who]").forEach((b) =>
-  b.addEventListener("click", () => {
-    state.me = b.dataset.who;
-    LS.set("jujutsu.who", state.me);
-    showHome();
-  })
-);
+$("#pin-form").addEventListener("submit", (e) => { e.preventDefault(); tryPin(true); });
+// Entra solo al completar una clave válida.
+$("#pin").addEventListener("input", () => { $("#pin-error").hidden = true; tryPin(false); });
 
 $("#switch-user").addEventListener("click", () => {
-  LS.del("jujutsu.who");
+  LS.del("jujutsu.pin");
   state.me = null;
   showLogin();
 });
@@ -144,7 +144,7 @@ $("#switch-user").addEventListener("click", () => {
 async function showHome() {
   $("#login").hidden = true;
   $("#home").hidden = false;
-  $("#switch-user").innerHTML = `<span class="avatar a-${state.me}">J</span>${NAMES[state.me]}`;
+  $("#switch-user").innerHTML = `<span class="avatar a-${state.me}">J</span>${NAMES[state.me]}<span class="chip-out">Salir</span>`;
   $("#demo-banner").hidden = !state.store.demo;
   await refresh();
 }
@@ -416,8 +416,8 @@ window.addEventListener("resize", () => state.draft && renderDraft());
     state.store = localStore();
   }
   state.store.subscribe(() => !$("#home").hidden && refresh());
-  const pinOk = LS.get("jujutsu.pin") === String(CFG.PIN);
-  if (pinOk && state.me) showHome();
+  state.me = whoForPin(LS.get("jujutsu.pin"));
+  if (state.me) showHome();
   else showLogin();
 })();
 
