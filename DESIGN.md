@@ -112,3 +112,16 @@ Español colombiano, cercano, sin jerga contable.
 3. **Hoja Anotar/Editar**.
 
 Nada más en la v1.
+
+## 9. Logo
+
+Dos anillos entrelazados: Juliana y Juan, unidos. Arriba pasa el anillo verde, abajo el claro, con un aire parejo en cada cruce. Se construyen con geometría (sin fuentes), así que se ven nítidos a cualquier tamaño.
+
+| Uso | Archivo | Colores |
+|---|---|---|
+| Favicon (cambia con el tema del sistema) | `app/icons/icon.svg`, `favicon-32.png` | Oscuro: fondo `#0B110F`, anillos `#EEF5F1` + `#3DDC97`. Claro: fondo `#FFFFFF`, anillos `#0F1A16` + `#0A7C55` |
+| Pantalla de inicio iPhone / Android | `apple-touch-icon.png`, `icon-192/512.png`, `icon-maskable-512.png` | Versión oscura |
+| Dentro de la app (entrada y barra superior) | símbolo `#logo` en `index.html` | `--text` + `--accent`, sigue el tema |
+| Uso externo | `brand/jujutsu-icon-{oscuro,claro,adaptable}.svg` y PNG 1024 | — |
+
+Junto al nombre, la marca va a la izquierda de la palabra "Jujutsu" (Gabarito 800, con "jutsu" en el acento).
