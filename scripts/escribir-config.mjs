@@ -1,6 +1,6 @@
 // Se ejecuta en el build de Amplify: escribe app/config.js con los valores
 // públicos que Amplify entrega en cada despliegue.
-import { readFileSync, writeFileSync } from "node:fs";
+import { copyFileSync, readFileSync, writeFileSync } from "node:fs";
 
 const config = {
   AMPLIFY_BACKEND_URL: process.env.AMPLIFY_BACKEND_URL || "",
@@ -19,8 +19,17 @@ writeFileSync(
 );
 console.log(config.AMPLIFY_BACKEND_URL ? `Backend: ${config.AMPLIFY_BACKEND_URL}` : "Sin backend: datos solo en el navegador");
 
-// Cada despliegue cambia la versión de los archivos para que el navegador no use una copia vieja.
-const index = new URL("../app/index.html", import.meta.url);
-const version = (process.env.AWS_COMMIT_ID || Date.now().toString(36)).slice(0, 10);
-writeFileSync(index, readFileSync(index, "utf8").replace(/\?v=[\w-]+/g, `?v=${version}`));
+// Cada despliegue publica los archivos con un nombre nuevo (app.<versión>.js),
+// así ni el navegador ni la CDN pueden servir una copia vieja.
+const dir = new URL("../app/", import.meta.url);
+const commit = /^[0-9a-f]{7,}$/i.test(process.env.AWS_COMMIT_ID || "") ? process.env.AWS_COMMIT_ID.slice(0, 7) + "-" : "";
+const version = commit + Date.now().toString(36);
+let html = readFileSync(new URL("index.html", dir), "utf8");
+for (const file of ["styles.css", "config.js", "app.js"]) {
+  const [name, ext] = file.split(".");
+  const versioned = `${name}.${version}.${ext}`;
+  copyFileSync(new URL(file, dir), new URL(versioned, dir));
+  html = html.replace(new RegExp(`${name}\\.${ext}\\?v=[\\w-]+`, "g"), versioned);
+}
+writeFileSync(new URL("index.html", dir), html);
 console.log(`Versión de archivos: ${version}`);
