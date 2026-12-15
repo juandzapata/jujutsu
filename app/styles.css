@@ -273,3 +273,12 @@ input { font: inherit; color: inherit; }
 .logo-lg { width: 96px; height: 66px; margin-bottom: 20px; }
 .logo-sm { width: 36px; height: 25px; }
 .brand { display: inline-flex; align-items: center; gap: 10px; }
+
+/* Dos frentes + balance */
+.fronts { margin: 0 0 20px; padding: 0 0 16px; border-bottom: 1px solid var(--border); display: grid; gap: 10px; }
+.front { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.front dt { color: var(--text-muted); font-size: 16px; line-height: 24px; }
+.front dt strong { color: var(--text); font-weight: 600; }
+.front-amount { margin: 0; font-family: var(--display); font-weight: 700; font-size: 22px; line-height: 28px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.front-amount.neg { color: var(--negative); }
+.front-amount.pos { color: var(--positive); }

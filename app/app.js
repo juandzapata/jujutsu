@@ -69,11 +69,20 @@ async function supabaseStore() {
 
 /* ---------- Saldo ---------- */
 // Positivo: Juan le debe a Juliana. Negativo: Juliana le debe a Juan.
-function effect(m) {
-  const s = m.de === "juan" ? -1 : 1;
-  if (m.tipo === "gasto") return (s * m.monto) / 2;
-  if (m.tipo === "deuda") return -s * m.monto;
-  return s * m.monto; // pago
+// Dos frentes separados: lo que cada uno le debe al otro.
+function fronts(rows) {
+  const owes = { juan: 0, juliana: 0 };
+  for (const m of rows) {
+    if (m.tipo === "gasto") owes[other(m.de)] += m.monto / 2; // el otro debe la mitad
+    else if (m.tipo === "deuda") owes[m.de] += m.monto;       // "X le debe a Y"
+    else owes[m.de] -= m.monto;                                // "X le pagó a Y": abona a su deuda
+  }
+  // Si alguien pagó de más, el excedente pasa a ser deuda del otro.
+  for (const p of ["juan", "juliana"]) {
+    if (owes[p] < 0) { owes[other(p)] += -owes[p]; owes[p] = 0; }
+  }
+  owes.juan = Math.round(owes.juan); owes.juliana = Math.round(owes.juliana);
+  return owes;
 }
 
 /* ---------- Estado ---------- */
@@ -140,28 +149,32 @@ async function refresh() {
 }
 
 function renderBalance() {
-  const bal = Math.round(state.rows.reduce((a, m) => a + effect(m), 0));
+  const owes = fronts(state.rows);
+  const me = state.me, them = other(me);
+  $("#f-mine-label").innerHTML = `Le debes a <strong>${NAMES[them]}</strong>`;
+  $("#f-theirs-label").innerHTML = `<strong>${NAMES[them]}</strong> te debe`;
+  const mine = $("#f-mine"), theirs = $("#f-theirs");
+  mine.textContent = fmt(owes[me]);
+  theirs.textContent = fmt(owes[them]);
+  mine.classList.toggle("neg", owes[me] > 0);
+  theirs.classList.toggle("pos", owes[them] > 0);
+
+  const bal = owes[me] - owes[them]; // > 0: yo debo
   const sentence = $("#balance-sentence");
   const amount = $("#balance-amount");
+  const settle = $("#settle");
   amount.className = "balance-amount";
   if (bal === 0) {
-    sentence.textContent = "Saldo";
-    amount.textContent = "Están a paz y salvo";
+    sentence.textContent = "Balance";
+    amount.textContent = "A paz y salvo";
     amount.classList.add("even");
-    $("#settle").hidden = true;
+    settle.hidden = true;
     return;
   }
-  const debtor = bal > 0 ? "juan" : "juliana";
-  const creditor = other(debtor);
-  if (state.me === debtor) {
-    sentence.innerHTML = `Le debes a <strong>${NAMES[creditor]}</strong>`;
-    amount.classList.add("neg");
-  } else {
-    sentence.innerHTML = `<strong>${NAMES[debtor]}</strong> te debe`;
-    amount.classList.add("pos");
-  }
+  const debtor = bal > 0 ? me : them;
+  sentence.innerHTML = bal > 0 ? `Balance: le debes a <strong>${NAMES[them]}</strong>` : `Balance: <strong>${NAMES[them]}</strong> te debe`;
+  amount.classList.add(bal > 0 ? "neg" : "pos");
   amount.textContent = fmt(Math.abs(bal));
-  const settle = $("#settle");
   settle.hidden = false;
   settle.onclick = () => openSheet({ tipo: "pago", de: debtor, digits: String(Math.abs(bal)) });
 }
