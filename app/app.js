@@ -25,7 +25,7 @@ function localStore() {
   const listeners = [];
   return {
     async list() { return read(); },
-    async add(m) { const row = { ...m, id: "m" + Date.now() + Math.random().toString(36).slice(2, 7), creado_en: new Date().toISOString() }; write([...read(), row]); return row; },
+    async add(m) { const row = { creado_en: new Date().toISOString(), ...m, id: "m" + Date.now() + Math.random().toString(36).slice(2, 7) }; write([...read(), row]); return row; },
     async update(id, m) { write(read().map((r) => (r.id === id ? { ...r, ...m } : r))); },
     async remove(id) { write(read().filter((r) => r.id !== id)); },
     subscribe(f) { listeners.push(f); try { window.addEventListener("storage", (e) => e.key === KEY && f()); } catch {} },
@@ -70,9 +70,15 @@ async function supabaseStore() {
 /* ---------- Saldo ---------- */
 // Positivo: Juan le debe a Juliana. Negativo: Juliana le debe a Juan.
 // Dos frentes separados: lo que cada uno le debe al otro.
+// Solo cuentan los movimientos anotados después del último "saldo".
+function sinceSettle(rows) {
+  const last = rows.filter((m) => m.tipo === "saldo").map((m) => m.creado_en).sort().pop();
+  return last ? rows.filter((m) => m.tipo !== "saldo" && m.creado_en > last) : rows;
+}
+
 function fronts(rows) {
   const owes = { juan: 0, juliana: 0 };
-  for (const m of rows) {
+  for (const m of sinceSettle(rows)) {
     if (m.tipo === "gasto") owes[other(m.de)] += m.monto / 2; // el otro debe la mitad
     else if (m.tipo === "deuda") owes[m.de] += m.monto;       // "X le debe a Y"
     else owes[m.de] -= m.monto;                                // "X le pagó a Y": abona a su deuda
@@ -164,25 +170,42 @@ function renderBalance() {
   const amount = $("#balance-amount");
   const settle = $("#settle");
   amount.className = "balance-amount";
+  settle.hidden = owes[me] === 0 && owes[them] === 0;
+  settle.onclick = () => settleUp(Math.abs(bal));
   if (bal === 0) {
     sentence.textContent = "Balance";
     amount.textContent = "A paz y salvo";
     amount.classList.add("even");
-    settle.hidden = true;
     return;
   }
-  const debtor = bal > 0 ? me : them;
   sentence.innerHTML = bal > 0 ? `Balance: le debes a <strong>${NAMES[them]}</strong>` : `Balance: <strong>${NAMES[them]}</strong> te debe`;
   amount.classList.add(bal > 0 ? "neg" : "pos");
   amount.textContent = fmt(Math.abs(bal));
-  settle.hidden = false;
-  settle.onclick = () => openSheet({ tipo: "pago", de: debtor, digits: String(Math.abs(bal)) });
+}
+
+// Saldar: no es un pago, es una marca que deja las cuentas en cero desde ahora.
+async function settleUp(balance) {
+  const btn = $("#settle");
+  btn.disabled = true;
+  try {
+    const row = await state.store.add({
+      tipo: "saldo", de: state.me, para: other(state.me), monto: balance,
+      observacion: null, fecha: today(), creado_por: state.me,
+    });
+    toast("Cuentas saldadas", () => state.store.remove(row.id).then(refresh));
+    await refresh();
+  } catch {
+    toast("No se pudo saldar. Intenta de nuevo");
+  } finally {
+    btn.disabled = false;
+  }
 }
 
 function title(m) {
   const de = NAMES[m.de], para = NAMES[other(m.de)];
   if (m.tipo === "gasto") return `${de} pagó por los dos`;
   if (m.tipo === "deuda") return `${de} le debe a ${para}`;
+  if (m.tipo === "saldo") return "Cuentas saldadas";
   return `${de} le pagó a ${para}`;
 }
 
@@ -205,6 +228,13 @@ function renderList() {
   let html = "", day = null;
   for (const m of rows) {
     if (m.fecha !== day) { day = m.fecha; html += `<p class="day">${dayLabel(day)}</p>`; }
+    if (m.tipo === "saldo") {
+      html += `<button class="row row-saldo" data-id="${m.id}">
+      <span class="avatar avatar-saldo"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span>
+      <span class="row-main"><span class="row-title">Cuentas saldadas</span><span class="row-sub">Saldó ${NAMES[m.de]} · todo vuelve a cero</span></span>
+      <span class="row-amount">${m.monto ? fmt(m.monto) : ""}</span></button>`;
+      continue;
+    }
     const sub = m.observacion ? esc(m.observacion) : m.tipo === "gasto" ? `Cada uno ${fmt(m.monto / 2)}` : "Sin observación";
     html += `<button class="row" data-id="${m.id}">
       <span class="avatar a-${m.de}">J</span>
@@ -215,9 +245,22 @@ function renderList() {
   list.querySelectorAll(".row").forEach((r) =>
     r.addEventListener("click", () => {
       const m = state.rows.find((x) => x.id === r.dataset.id);
+      if (m.tipo === "saldo") return undoSettle(m);
       openSheet({ id: m.id, tipo: m.tipo, de: m.de, digits: String(m.monto), note: m.observacion || "", fecha: m.fecha });
     })
   );
+}
+
+async function undoSettle(m) {
+  if (!confirm("¿Quitar este saldo? Las cuentas anteriores volverán a contar.")) return;
+  try {
+    await state.store.remove(m.id);
+    const { id, ...rest } = m;
+    toast("Saldo quitado", () => state.store.add(rest).then(refresh));
+    await refresh();
+  } catch {
+    toast("No se pudo quitar. Intenta de nuevo");
+  }
 }
 
 /* ---------- Hoja Anotar ---------- */
@@ -374,7 +417,7 @@ $("#sheet-delete").addEventListener("click", async () => {
   try {
     await state.store.remove(d.id);
     closeSheet();
-    const { id, creado_en, ...rest } = old;
+    const { id, ...rest } = old; // conserva creado_en para que no salte después de un saldo
     toast("Movimiento eliminado", () => state.store.add(rest).then(refresh));
     await refresh();
   } catch {
