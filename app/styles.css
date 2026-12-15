@@ -6,11 +6,11 @@
   --border: #E1E6E3;
   --text: #0F1A16;
   --text-muted: #5A6B64;
-  --accent: #0A7C55;
+  --accent: #467318;
   --accent-press: #08654A;
-  --accent-soft: #E2F4EB;
+  --accent-soft: #EEF5E2;
   --on-accent: #FFFFFF;
-  --positive: #0A7C55;
+  --positive: #467318;
   --negative: #D92D20;
   --juliana-bg: #FCE7F3; --juliana-fg: #BE185D;
   --juan-bg: #E0F2FE;    --juan-fg: #0369A1;
@@ -31,11 +31,11 @@
     --border: #23302A;
     --text: #EEF5F1;
     --text-muted: #93A59C;
-    --accent: #3DDC97;
+    --accent: #ADD584;
     --accent-press: #6BE6B0;
-    --accent-soft: #123526;
+    --accent-soft: #26301A;
     --on-accent: #06140E;
-    --positive: #3DDC97;
+    --positive: #ADD584;
     --negative: #F97066;
     --juliana-bg: #3B1129; --juliana-fg: #F9A8D4;
     --juan-bg: #0B2A3F;    --juan-fg: #7DD3FC;
@@ -251,7 +251,7 @@ input { font: inherit; color: inherit; }
 }
 .toast .icon { color: var(--positive); width: 20px; height: 20px; }
 .toast .text-btn { color: var(--accent-soft); }
-@media (prefers-color-scheme: dark) { .toast .text-btn { color: var(--accent); } .toast .icon { color: #0A7C55; } }
+@media (prefers-color-scheme: dark) { .toast .text-btn { color: var(--accent); } .toast .icon { color: #467318; } }
 
 /* Pantallas bajas: compactar teclado */
 @media (max-height: 700px) {

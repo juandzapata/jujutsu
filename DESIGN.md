@@ -17,7 +17,7 @@ Una app de cuentas limpia y conocida, sin disfraz: fondo claro, un acento, núme
 
 ## 2. Color — estrategia *Restrained*
 
-Neutros con un leve tinte verde + un acento verde esmeralda. Verde y rojo se reservan para el estado del saldo y nunca decoran.
+Neutros con un leve tinte verde + un acento verde lima. Verde y rojo se reservan para el estado del saldo y nunca decoran.
 
 | Token | Claro | Oscuro | Uso |
 |---|---|---|---|
@@ -26,8 +26,8 @@ Neutros con un leve tinte verde + un acento verde esmeralda. Verde y rojo se res
 | `--border` | `#E1E6E3` | `#23302A` | Divisores, bordes de input |
 | `--text` | `#0F1A16` | `#EEF5F1` | Texto principal, montos |
 | `--text-muted` | `#5A6B64` | `#93A59C` | Fechas, observaciones, etiquetas |
-| `--accent` | `#0A7C55` | `#3DDC97` | Botón "Anotar", foco, selección |
-| `--accent-soft` | `#E2F4EB` | `#123526` | Fondo de chips/segmentado activo |
+| `--accent` | `#467318` | `#ADD584` | Botón "Anotar", foco, selección |
+| `--accent-soft` | `#EEF5E2` | `#26301A` | Fondo de chips/segmentado activo |
 | `--positive` | = acento | = acento | "Te deben" / a paz y salvo |
 | `--negative` | `#F04438` | `#F97066` | "Debes" |
 
@@ -119,7 +119,7 @@ Dos anillos entrelazados: Juliana y Juan, unidos. Arriba pasa el anillo verde, a
 
 | Uso | Archivo | Colores |
 |---|---|---|
-| Favicon (cambia con el tema del sistema) | `app/icons/icon.svg`, `favicon-32.png` | Oscuro: fondo `#0B110F`, anillos `#EEF5F1` + `#3DDC97`. Claro: fondo `#FFFFFF`, anillos `#0F1A16` + `#0A7C55` |
+| Favicon (cambia con el tema del sistema) | `app/icons/icon.svg`, `favicon-32.png` | Oscuro: fondo `#0B110F`, anillos `#EEF5F1` + `#ADD584`. Claro: fondo `#FFFFFF`, anillos `#0F1A16` + `#467318` |
 | Pantalla de inicio iPhone / Android | `apple-touch-icon.png`, `icon-192/512.png`, `icon-maskable-512.png` | Versión oscura |
 | Dentro de la app (entrada y barra superior) | símbolo `#logo` en `index.html` | `--text` + `--accent`, sigue el tema |
 | Uso externo | `brand/jujutsu-icon-{oscuro,claro,adaptable}.svg` y PNG 1024 | — |
